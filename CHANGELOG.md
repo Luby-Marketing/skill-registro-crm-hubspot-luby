@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.0.1 — 2026-12-02
+
+- Critério de saída da Descoberta: "2+ contatos" (proposta original do Funil do Cliente, 19/10) passa a ser "pelo menos 1 contato do processo decisório associado ao negócio, com o papel na compra registrado", como decidido na GMUD.
+
 ## 3.0.0 — 2026-11-17
 
 - Distribuição como plugin: marketplace `luby-hubspot` com o plugin `luby-hubspot-toolkit`, que traz a skill `registro-crm-hubspot-luby`. Instalação pelo link do GitHub e atualização a cada nova versão.
