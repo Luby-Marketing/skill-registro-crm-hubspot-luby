@@ -60,7 +60,7 @@ Classifique cada empresa em um destes casos:
 
 | Situação encontrada | O que propor |
 |---|---|
-| Primeira tentativa de contato feita (e-mail, LinkedIn, ligação), sem reunião marcada | Card no funil de Leads do mercado em **Contatado** (criar, ou mover de Target List). Empresa com Tipo (`type`) = Prospect e contato em Lead no ciclo de vida (`lifecyclestage`); nunca rebaixe quem já está à frente (ex.: Cliente) |
+| Primeira tentativa de contato feita (e-mail, LinkedIn, ligação), sem reunião marcada | Card no funil de Leads do mercado em **Contatado** (criar, ou mover de Target List). Empresa com Tipo (`type`) = Prospect e contato em Contatado no ciclo de vida (`lifecyclestage`). O contato só passa a Lead com **sinal de interesse**: resposta, visita ao site, indicação ou evento. Nunca rebaixe quem já está à frente (ex.: Cliente) |
 | Reunião marcada | Card em **Reunião Agendada** |
 | Lead faltou à reunião | Card volta para **Contatado**, com tarefa de nova tentativa |
 | Ainda não é o momento | Card volta para **Target List** ou **Contatado**, com tarefa de retomada (ex.: em 60 dias). Ele entra na nutrição |
@@ -101,8 +101,8 @@ Etapa é **decisão do cliente**, não atividade da Luby: aceitar reunião, vali
 
 | # | Etapa (prob.) | ID BR | ID US | Entra quando | Sai quando (evidência) | O HubSpot exige para estar na etapa |
 |---|---|---|---|---|---|---|
-| 1 | Qualificação (10%) | `1484148018` | `1473224705` | Primeira reunião feita, oportunidade real e conversão do lead pelo account | Conta no ICP (tier e porte conhecidos), dor e gatilho identificados, janela de compra até 12 meses | Nome, funil, etapa, dono, `origem_negocio`, `canal_de_origem` (+ condicionais de canal), empresa e pelo menos 1 contato associados |
-| 2 | Descoberta (20%) | `1484148019` | `1473224706` | Dor confirmada pelo cliente | Impacto quantificado, sponsor identificado, processo de decisão conhecido, pelo menos 1 contato do processo decisório associado ao negócio, com o papel na compra (`hs_buying_role`) registrado | Nada a mais. `amount` continua **vazio** |
+| 1 | Qualificação (10%) | `1484148018` | `1473224705` | Primeira reunião feita, oportunidade real e conversão do lead pelo account | Necessidade e janela de compra confirmadas pelo cliente. Nota ICP e gatilho de compra não são exigidos (preencha se houver evidência) | Nome, funil, etapa, dono, `origem_negocio`, `canal_de_origem` (+ condicionais de canal), empresa e pelo menos 1 contato associados |
+| 2 | Descoberta (20%) | `1484148019` | `1473224706` | Dor confirmada pelo cliente | Necessidade entendida, a ponto de dar para desenhar a solução, e pelo menos 1 contato do processo decisório associado ao negócio, com o papel na compra (`hs_buying_role`) registrado | Nada a mais. `amount` continua **vazio** |
 | 3 | Solução e Escopo (40%) | `1484148020` | `1473224707` | Go/no-go = **Go** (decisão da Luby após a Descoberta) | Escopo validado **por escrito** pelo cliente e proposta pronta | `tipo_de_oferta`, `bu`, `modelo_comercial`, `decisao_go_no_go` |
 | 4 | Proposta Apresentada (75%) | `1484148021` | `1473224708` | Proposta **mostrada a quem decide** (não só enviada) | Cliente aprova (e-mail ou ata; `aprovacao_do_comite` = Aprovada) e pede o contrato | `deal_currency_code`, `amount`, `data_provavel_de_fechamento`, `proposta_enviada_arquivo`, `tipo_de_oferta`, `meses_de_contrato`, `modelo_comercial`, `margem_contribuicao`, `receita_mensal`, `sinal_de_risco` |
 | 5 | Contrato em Assinatura (90%) | `1484148022` | `1473224709` | Minuta enviada ao cliente | Contrato assinado pelas duas partes | Moeda, `amount`, `data_de_envio_da_minuta`, data provável, meses, receita mensal, margem, `sinal_de_risco` |
@@ -126,7 +126,7 @@ Não existe etapa de Comitê: a aprovação interna do cliente acontece dentro d
 
 **No-go:** o HubSpot deixa avançar mesmo com No-go, mas a regra é: com No-go, o negócio não segue para proposta. Proponha voltar para Descoberta ou ir para Perdido (com motivo). "Pendente" não serve para entrar em Solução e Escopo.
 
-**Comitê do cliente:** associe ao negócio cada pessoa do comitê e proponha o **Buying Role** (`hs_buying_role`) de cada contato com base no que ele faz na conversa (um contato pode ter mais de um papel): decisor → `DECISION_MAKER`, dono do orçamento → `BUDGET_HOLDER`, sponsor → `EXECUTIVE_SPONSOR`, champion → `CHAMPION`, técnico/influenciador → `INFLUENCER`, usuário → `END_USER`, jurídico → `LEGAL_AND_COMPLIANCE`, contra → `BLOCKER`, compras e outros → `OTHER`. Referência de comitê mínimo para passar da proposta (em validação; use como **alerta**, não como bloqueio): enterprise 6 pessoas (sponsor, decisor, champion, técnico, compras, jurídico); médio 4; pequeno 2 (decisor e técnico).
+**Comitê do cliente:** associe ao negócio cada pessoa do comitê e proponha o **Buying Role** (`hs_buying_role`) de cada contato com base no que ele faz na conversa (um contato pode ter mais de um papel): decisor → `DECISION_MAKER`, dono do orçamento → `BUDGET_HOLDER`, sponsor → `EXECUTIVE_SPONSOR`, champion → `CHAMPION`, técnico/influenciador → `INFLUENCER`, usuário → `END_USER`, jurídico → `LEGAL_AND_COMPLIANCE`, contra → `BLOCKER`, compras e outros → `OTHER`. Sponsor, decisor e demais papéis ajudam a nota de prontidão, mas não travam nenhuma etapa. Referência só para cliente enterprise (use como **alerta**, não como bloqueio): pelo menos 6 pessoas mapeadas (sponsor, decisor, champion, técnico, compras, jurídico) antes de passar da proposta. Não há mínimo aprovado para médio e pequeno porte.
 
 **Nota de prontidão (0–100)**, calculada sempre que houver negócio, com a evidência de cada dimensão: ICP e perfil da conta 20 (setor, porte, tier, histórico com a Luby) · Dor e impacto 20 (o problema e quanto custa, ditos pelo cliente) · Decisor e comitê 20 (sponsor, quem assina o orçamento, papéis mapeados) · Orçamento e janela 15 (orçamento aprovado ou em aprovação, data de decisão) · Solução e capacidade 15 (oferta que resolve, time disponível no prazo) · Concorrência e critério 10 (como o cliente decide, alternativas que ele tem). Sem evidência, a dimensão vale 0 e entra como lacuna. Proponha gravar a nota em `nota_de_prontidao` e as evidências em `evidencias_da_nota_de_prontidao`, uma linha por dimensão, com o fato (ex.: "Decisor: CFO participou da 2ª reunião"). Referências em validação (**alerta, não bloqueio**): abaixo de 50, fica em Qualificação ou Descoberta; 70+ pode passar no go/no-go; 80+ pode virar proposta.
 
@@ -244,13 +244,13 @@ Curto: o que foi gravado (por empresa), o que ficou pendente de decisão, as lac
 - Negócio convertido sem origem ou canal.
 - Data provável de fechamento vencida, ou sinal de risco desatualizado num negócio que atrasou.
 - Obrigatórios da etapa atual vazios.
-- Negócio em Proposta Apresentada ou Contrato em Assinatura sem valor ou com a margem ainda no padrão 0,0001 (na prática, vazia); valor 0 ou 1 em qualquer etapa (marcador falso).
+- Negócio em Proposta Apresentada ou Contrato em Assinatura sem valor, sem oferta (`tipo_de_oferta`) ou com a margem ainda no padrão 0,0001 (na prática, vazia); valor 0 ou 1 em qualquer etapa (marcador falso).
 - Negócio com moeda diferente de BRL ou sem moeda.
 - Negócio sem empresa ou sem contato associado.
 - Dono desativado em negócio aberto.
 - Negócio aberto no funil antigo "Luby".
 - Go/no-go = No-go com o negócio ainda avançando.
-- Referências em validação (alerta, não bloqueio): proposta com nota de prontidão abaixo de 80; comitê abaixo do mínimo por porte; negócio acima de R$ 500 mil (ou enterprise) sem deal review.
+- Referências em validação (alerta, não bloqueio): proposta com nota de prontidão abaixo de 80; cliente enterprise com menos de 6 pessoas mapeadas; negócio acima de R$ 500 mil (ou enterprise) sem deal review.
 
 ## Regras que nunca mudam
 

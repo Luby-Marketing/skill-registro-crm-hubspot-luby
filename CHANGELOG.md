@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.0.2 — 2026-12-02
+
+- Critérios de saída alinhados à GMUD e ao Guia do Account: Qualificação pede necessidade e janela confirmadas (sem exigir nota ICP nem gatilho); Descoberta pede necessidade entendida para desenhar a solução e 1 contato do processo decisório (sponsor e processo de decisão deixam de travar).
+- Antes da reunião, tentativa de contato sem resposta deixa o contato em Contatado; Lead só com sinal de interesse.
+- Comitê mínimo: só a referência enterprise de 6 pessoas, como alerta; saem os mínimos de médio e pequeno porte.
+- Alerta de Proposta e Contrato também para negócio sem oferta.
+
 ## 3.0.1 — 2026-12-02
 
 - Critério de saída da Descoberta: "2+ contatos" (proposta original do Funil do Cliente, 19/10) passa a ser "pelo menos 1 contato do processo decisório associado ao negócio, com o papel na compra registrado", como decidido na GMUD.
